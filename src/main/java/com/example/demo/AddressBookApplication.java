@@ -43,10 +43,14 @@ public class AddressBookApplication {
 					System.out.println("3 Delete Contact");
 					System.out.println("4 Display Contacts");
 					System.out.println("5 Sort Contacts By Name");
-					System.out.println("6 Sort Contacts By City, State and Zip");
-					System.out.println("7 Write Contacts To File");
-					System.out.println("8 Read Contacts From File");
-					System.out.println("9 Exit");
+					System.out.println("6 Sort By City");
+					System.out.println("7 Sort By state");
+					System.out.println("8 Sort By zip");
+					System.out.println("9 Write Contacts To File");
+					System.out.println("10 Read Contacts From File");
+					System.out.println("11 Write Contacts To CSV");
+					System.out.println("12 Read Contacts To CSV");
+					System.out.println("13 Exit");
 
 					int option = sc.nextInt();
 					sc.nextLine();
@@ -75,18 +79,39 @@ public class AddressBookApplication {
 						book.displayContacts();
 					}
 
-					else if (option == 6) {
-						book.sortByCityStateZip();
+					else if(option == 6) {
+						book.sortByCity();
 						book.displayContacts();
 					}
+
 					else if(option == 7) {
-						book.writeToFile();
+						book.sortByState();
+						book.displayContacts();
 					}
-					else if(option == 8){
-						book.readFromFile();
+
+					else if(option == 8) {
+						book.sortByZip();
+						book.displayContacts();
 					}
-					else if(option == 9 ){
-						break;
+					
+					else if (option == 9) {
+					    book.writeToFile();
+					}
+
+					else if (option == 10) {
+					    book.readFromFile();
+					}
+
+					else if (option == 11) {
+					    book.writeToCSV();
+					}
+
+					else if (option == 12) {
+					    book.readFromCSV();
+					}
+
+					else if (option == 13) {
+					    break;
 					}
 				}
 			}
