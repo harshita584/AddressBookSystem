@@ -10,7 +10,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import com.example.demo.repository.AddressBookRepository;
 
 @SpringBootTest
-class AddressBookApplicationTests {
+class AddressbookappApplicationTests {
 
 	
 	@Test
@@ -31,5 +31,25 @@ class AddressBookApplicationTests {
                 repo.getContact("Kanha", "Vaishnav");
 
         Assertions.assertTrue(contactFromMemory.equals(contactFromDB));
+    }
+    
+    @Test
+    public void givenCity_WhenRetrieveContactCount_ShouldReturnCount() {
+
+        AddressBookRepository repo = new AddressBookRepository();
+
+        int count = repo.getContactCountByCity("Bhopal");
+
+        Assertions.assertTrue(count >= 0);
+    }
+    
+    @Test
+    public void givenState_WhenRetrieveContactCount_ShouldReturnCount() {
+
+        AddressBookRepository repo = new AddressBookRepository();
+
+        int count = repo.getContactCountByState("MP");
+
+        Assertions.assertTrue(count >= 0);
     }
 }
