@@ -1,6 +1,7 @@
 package com.example.demo;
 
 import com.example.demo.model.Contact;
+import com.example.demo.repository.AddressBookRepository;
 import com.example.demo.service.AddressBook;
 import com.example.demo.service.AddressBookManager;
 import org.springframework.boot.SpringApplication;
@@ -15,6 +16,7 @@ public class AddressBookApplication {
 		System.out.println("Welcome to Address Book Program");
 		Scanner sc = new Scanner(System.in);
 		AddressBookManager manager = new AddressBookManager();
+		AddressBookRepository repository = new AddressBookRepository();
 
 		while (true) {
 			System.out.println("1 Create Address Book");
@@ -43,16 +45,17 @@ public class AddressBookApplication {
 					System.out.println("3 Delete Contact");
 					System.out.println("4 Display Contacts");
 					System.out.println("5 Sort Contacts By Name");
-					System.out.println("6 Sort By City");
-					System.out.println("7 Sort By state");
-					System.out.println("8 Sort By zip");
-					System.out.println("9 Write Contacts To File");
-					System.out.println("10 Read Contacts From File");
-					System.out.println("11 Write Contacts To CSV");
-					System.out.println("12 Read Contacts To CSV");
-					System.out.println("13 Write Contacts To JSON");
-					System.out.println("14 Read Contacts From JSON");
+					System.out.println("6 Sort Contacts By City, State and Zip");
+					System.out.println("7 Write Contacts To File");
+					System.out.println("8 Read Contacts From File");
+					System.out.println("9 Write Contacts To CSV");
+					System.out.println("10 Read Contacts To CSV");
+					System.out.println("11 Write Contacts To JSON");
+					System.out.println("12 Read Contacts From JSON");
+					System.out.println("13 Add Contact To Database");
+					System.out.println("14 Retrieve from Database");
 					System.out.println("15 Exit");
+
 					
 					int option = sc.nextInt();
 					sc.nextLine();
@@ -81,47 +84,36 @@ public class AddressBookApplication {
 						book.displayContacts();
 					}
 
-					else if(option == 6) {
+					else if (option == 6) {
 						book.sortByCity();
 						book.displayContacts();
 					}
-
 					else if(option == 7) {
-						book.sortByState();
-						book.displayContacts();
+						book.writeToFile();
 					}
-
-					else if(option == 8) {
-						book.sortByZip();
-						book.displayContacts();
+					else if(option == 8){
+						book.readFromFile();
 					}
-					
 					else if (option == 9) {
-					    book.writeToFile();
+						book.writeToCSV();;
 					}
-
 					else if (option == 10) {
-					    book.readFromFile();
+						book.readFromCSV();
 					}
-
-					else if (option == 11) {
-					    book.writeToCSV();
+					else if(option == 11 ){
+						book.readFromJSON();;
 					}
-
 					else if (option == 12) {
-					    book.readFromCSV();
+						book.writeToJSON();
 					}
-
 					else if (option == 13) {
-					    book.writeToJSON();
+						repository.addContact();
 					}
-
 					else if (option == 14) {
-					    book.readFromJSON();
+						repository.retrieveContacts();
 					}
-
 					else if (option == 15) {
-					    break;
+						break;
 					}
 				}
 			}
